@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>if / elif / else แบบง่ายๆ</title>
+<meta name="claude:search" content="หน้าอธิบายภาษา Python เรื่อง if, elif, else สำหรับมือใหม่ มีตัวอย่างโปรแกรมตัดเกรดและตัวเช็กอายุ 18 ปี โปรแกรมบวกเลข พร้อมช่องลองใส่คะแนนเพื่อดูเกรดและปุ่มลองบวกเลข ดีไซน์อ่านสบายตา รองรับโหมดมืด">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#1d2733;--mute:#5b6876;--line:#d9e1e8;--if:#1f6feb;--elif:#7a4fd6;--else:#d9480f;--code:#101820;--codeink:#e6edf3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b;--card:#18212a;--ink:#e8eef4;--mute:#9aa9b8;--line:#2b3744;--if:#5b9bff;--elif:#a98bf0;--else:#ff8a4c;--code:#0a0f14}}
+:root[data-theme="dark"]{--bg:#0f151b;--card:#18212a;--ink:#e8eef4;--mute:#9aa9b8;--line:#2b3744;--if:#5b9bff;--elif:#a98bf0;--else:#ff8a4c;--code:#0a0f14}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;font-size:18px;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:2rem;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.4rem;margin:48px 0 12px}
+p{margin:0 0 14px}
+.lead{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.role{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.role:first-child{border-top:0;padding-top:0}
+.role:last-child{padding-bottom:0}
+.tag{flex:none;min-width:64px;text-align:center;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#fff;border-radius:8px;padding:2px 10px}
+.t-if{background:var(--if)}.t-elif{background:var(--elif)}.t-else{background:var(--else)}
+@media (prefers-color-scheme:dark){.tag{color:#0f151b}}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px;overflow-x:auto;font:15px/1.7 ui-monospace,Consolas,monospace;margin:12px 0}
+.k1{color:#79b8ff}.k2{color:#b392f0}.k3{color:#ffab70}.c{color:#8b98a5}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.scroll{overflow-x:auto}
+.try{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input{font:inherit;width:120px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--if);outline-offset:1px}
+#res{font-weight:700;font-size:1.2rem}
+.note{border-left:4px solid var(--else);padding:4px 14px;color:var(--mute);margin:16px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding-left:44px;position:relative;margin-bottom:14px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--if);color:#fff;text-align:center;line-height:30px;font-weight:700}
+button{font:inherit;font-weight:700;padding:8px 20px;border-radius:10px;border:0;background:var(--if);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--if);outline-offset:2px}
+@media (prefers-color-scheme:dark){button{color:#0f151b}}
+.try label{display:flex;flex-direction:column;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>if / elif / else<br>เข้าใจง่ายใน 5 นาที</h1>
+<p class="lead">คำสั่งที่ให้โปรแกรม “เลือกทาง” ตามเงื่อนไข ดูจากโค้ดจริงที่รันใน PyCharm</p>
+
+<h2>ตัวละครมี 3 ตัว</h2>
+<div class="card">
+<div class="role"><span class="tag t-if">if</span><div><b>ตัวเปิดหัว</b> เงื่อนไขแรกสุด ต้องขึ้นต้นด้วย <code>if</code> เสมอ และมีได้แค่ 1 อัน</div></div>
+<div class="role"><span class="tag t-elif">elif</span><div><b>ตัวคั่นกลาง</b> เงื่อนไขถัดๆ ไป ใส่กี่อันก็ได้ ไล่ลงมาเรื่อยๆ จนถึงก่อนตัวสุดท้าย</div></div>
+<div class="role"><span class="tag t-else">else</span><div><b>ตัวปิดท้าย</b> ทางเลือกสุดท้าย <b>ไม่ต้องมีเงื่อนไข</b> แปลว่า “ถ้าไม่เข้าพวกข้างบนเลย ให้ตกมาช่องนี้”<br><span class="lead">ระวังสะกด e-l-s-e ถ้าพิมพ์เป็น esle โปรแกรมจะ error</span></div></div>
+</div>
+<p>โปรแกรมจะไล่เช็กจากบนลงล่าง <b>เจอข้อแรกที่จริง ก็ทำข้อนั้นแล้วจบเลย</b> ข้อที่เหลือไม่ถูกเช็กอีก</p>
+
+<h2>ตัวอย่างที่ 1: โปรแกรมตัดเกรด</h2>
+<pre><span class="c"># รับคะแนนเป็นตัวเลข</span>
+score = int(input("ใส่คะแนน: "))
+
+<span class="k1">if</span> score >= 80:
+    print("เกรด A")
+<span class="k2">elif</span> score >= 75:
+    print("เกรด B+")
+<span class="k2">elif</span> score >= 70:
+    print("เกรด B")
+<span class="k2">elif</span> score >= 65:
+    print("เกรด C+")
+<span class="k2">elif</span> score >= 60:
+    print("เกรด C")
+<span class="k2">elif</span> score >= 55:
+    print("เกรด D")
+<span class="k2">elif</span> score >= 50:
+    print("เกรด E")
+<span class="k3">else</span>:
+    print("เกรด F")</pre>
+
+<div class="scroll"><table>
+<tr><th>ตำแหน่ง</th><th>เงื่อนไข</th><th>ผลลัพธ์</th></tr>
+<tr><td><b style="color:var(--if)">if</b> (ตัวแรก)</td><td>score >= 80</td><td>เกรด A</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (กลาง 1)</td><td>score >= 75</td><td>เกรด B+</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (กลาง 2)</td><td>score >= 70</td><td>เกรด B</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (กลาง 3)</td><td>score >= 65</td><td>เกรด C+</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (กลาง 4)</td><td>score >= 60</td><td>เกรด C</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (กลาง 5)</td><td>score >= 55</td><td>เกรด D</td></tr>
+<tr><td><b style="color:var(--elif)">elif</b> (ก่อนสุดท้าย)</td><td>score >= 50</td><td>เกรด E</td></tr>
+<tr><td><b style="color:var(--else)">else</b> (ปิดท้าย)</td><td>ไม่ต้องมี</td><td>เกรด F (ได้น้อยกว่า 50 ทั้งหมด)</td></tr>
+</table></div>
+
+<div class="card">
+<p><b>ลองเองเลย:</b> ใส่คะแนนแล้วดูว่าตกช่องไหน</p>
+<div class="try">
+<input id="sc" type="number" inputmode="numeric" value="60" aria-label="คะแนน">
+<span id="res"></span>
+</div>
+<p id="why" class="lead" style="margin:10px 0 0"></p>
+</div>
+
+<h2>ตัวอย่างที่ 2: พนักงานหน้าประตูงาน</h2>
+<p>โค้ดนี้ทำงานเหมือนพนักงานตรวจบัตรหน้างาน มี 3 ช่วง เรียงจากบนลงล่าง</p>
+<pre>name = input("กรุณากรอกชื่อ: ")
+surname = input("กรุณากรอกสกุล: ")
+age = int(input("กรอกอายุของคุณ: "))
+
+print("กรุณากรอกชื่อ:", name)
+print("กรุณากรอกสกุล:", surname)
+
+<span class="k1">if</span> age >= 18:
+    print("คุณบรรลุนิติภาวะแล้ว")
+<span class="k3">else</span>:
+    print("คุณยังไม่บรรลุนิติภาวะ")</pre>
+
+<div class="card">
+<ol class="steps">
+<li><b>สอบถามประวัติ</b> (บรรทัด 1–3)<br>ถามชื่อ นามสกุล และอายุ แล้วจดเก็บไว้ อายุต้องครอบด้วย <code>int</code> เพื่อแปลงเป็นตัวเลข จะได้เอาไปเทียบได้</li>
+<li><b>ทวนข้อมูล</b> (บรรทัด 5–6)<br><code>print</code> ดึงค่าจากกล่อง <code>name</code> และ <code>surname</code> มาแสดง เป็นการโชว์ว่าระบบเก็บข้อมูลแล้ว</li>
+<li><b>ตัดสินใจและแจ้งผล</b> (บรรทัด 8–11)<br>เอาอายุไปเทียบกับ 18<br>• ตั้งแต่ 18 ขึ้นไป (<code>if age >= 18</code>) แจ้งว่า “คุณบรรลุนิติภาวะแล้ว”<br>• น้อยกว่า 18 (<code>else</code>) แจ้งว่า “คุณยังไม่บรรลุนิติภาวะ”</li>
+</ol>
+</div>
+<p class="lead">ในรูปที่รันจริงใส่อายุ 17 เลยตกไปที่ <code>else</code> และขึ้นว่า “คุณยังไม่บรรลุนิติภาวะ”</p>
+<h2>ตัวอย่างเสริม: โปรแกรมบวกเลข</h2>
+<p>ตัวอย่างนี้ยังไม่มี if เลย แต่ได้ใช้ <code>input</code> กับ <code>int</code> เหมือนสองตัวอย่างข้างบน ลองดูว่าโปรแกรมทำงานยังไง</p>
+<pre>num1 = int(input("ใส่เลขตัวที่ 1:"))
+num2 = int(input("ใส่ตัวเลขที่ 2:"))
+
+sum = num1 + num2
+print(sum)</pre>
+<div class="card">
+<ol class="steps">
+<li><b>รับตัวเลข</b> (บรรทัด 1–2)<br>ถามเลข 2 ตัว <code>int</code> แปลงสิ่งที่พิมพ์เป็นตัวเลข ถ้าไม่แปลง โปรแกรมจะมองเป็นตัวอักษรและเอามา “ต่อกัน” แทนที่จะบวก (10 กับ 50 จะได้ 1050)</li>
+<li><b>บวกเลข</b> (บรรทัด 4)<br>เอา <code>num1 + num2</code> ไปเก็บไว้ในกล่องชื่อ <code>sum</code></li>
+<li><b>แสดงผล</b> (บรรทัด 5)<br><code>print(sum)</code> โชว์ผลลัพธ์บนหน้าจอ ในรูปที่รันจริงใส่ 10 กับ 50 ได้ 60</li>
+</ol>
+</div>
+<p class="note">เกร็ดเล็กๆ: <code>sum</code> เป็นชื่อคำสั่งที่ Python มีอยู่แล้ว PyCharm เลยขีดเส้นใต้เตือนให้ ใช้ได้ไม่ error แต่โปรแกรมใหญ่ๆ ควรตั้งชื่ออื่น เช่น <code>total</code> หรือ <code>result</code></p>
+
+<div class="card">
+<p><b>ลองเองเลย:</b> ใส่เลข 2 ตัวแล้วกดบวก</p>
+<div class="try">
+<label>เลขตัวที่ 1<input id="n1" type="text" inputmode="numeric" value="10"></label>
+<label>เลขตัวที่ 2<input id="n2" type="text" inputmode="numeric" value="50"></label>
+<button id="addbtn" type="button">บวกเลย</button>
+</div>
+<p id="addres" style="margin:14px 0 0;font-weight:700;font-size:1.2rem"></p>
+<p id="addwhy" class="lead" style="margin:4px 0 0"></p>
+</div>
+</main>
+<script>
+(function(){
+var L=[[80,"A"],[75,"B+"],[70,"B"],[65,"C+"],[60,"C"],[55,"D"],[50,"E"]];
+var sc=document.getElementById("sc"),res=document.getElementById("res"),why=document.getElementById("why");
+function go(){
+var v=parseFloat(sc.value);
+if(isNaN(v)){res.textContent="";why.textContent="ใส่ตัวเลขคะแนนก่อนนะ";return}
+for(var i=0;i<L.length;i++){
+if(v>=L[i][0]){res.textContent="เกรด "+L[i][1];
+why.textContent=(i===0?"เข้า if":"เข้า elif ตัวที่ "+i)+" (score >= "+L[i][0]+") และจบตรงนี้";return}}
+res.textContent="เกรด F";why.textContent="ไม่เข้าข้อบนเลยสักอัน เลยตกมาที่ else";
+}
+sc.addEventListener("input",go);go();
+})();
+(function(){
+var a=document.getElementById("n1"),b=document.getElementById("n2"),r=document.getElementById("addres"),w=document.getElementById("addwhy");
+function ok(t){return /^\s*[-+]?\d+\s*$/.test(t)}
+function add(){
+if(!ok(a.value)||!ok(b.value)){r.textContent="Error!";w.textContent="int() แปลงได้เฉพาะเลขจำนวนเต็ม ถ้าใส่ตัวอักษรหรือทศนิยม Python จะขึ้น ValueError";return}
+var x=parseInt(a.value,10),y=parseInt(b.value,10);
+r.textContent=String(x+y);w.textContent="num1 + num2 = "+x+" + "+y;
+}
+document.getElementById("addbtn").addEventListener("click",add);
+add();
+})();
+</script>
+</body>
+</html>
